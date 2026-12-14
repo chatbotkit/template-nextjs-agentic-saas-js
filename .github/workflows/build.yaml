@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [next, main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          CHATBOTKIT_API_TOKEN: build-placeholder
+          CHATBOTKIT_BOT_ID: build-placeholder
+          NEXTAUTH_SECRET: build-placeholder
+          NEXTAUTH_URL: http://localhost:3000
+          GOOGLE_CLIENT_ID: build-placeholder
+          GOOGLE_CLIENT_SECRET: build-placeholder
+          STRIPE_SECRET_KEY: sk_test_build_placeholder
+          STRIPE_PRICE_MONTHLY: price_build_placeholder
+          STRIPE_PRICE_YEARLY: price_build_placeholder
+          STRIPE_TRIAL_DAYS: '0'
+          STRIPE_WEBHOOK_SECRET: whsec_build_placeholder
